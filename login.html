@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - E-Learning SD Nusantara</title>
+<!-- boostrap v6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+<!-- boostrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+<!-- link CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="d-flex align-items-center justify-content-center vh-100 position-relative px-3">
+<!-- bagian notifikasi -->
+    <div id="toast-container" class="custom-toast-container"></div>
+
+<!-- bagian ganti tema -->
+    <button class="btn-subtle theme-secondary btn-sm position-absolute top-0 end-0 m-4" onclick="toggleTheme()" title="Ubah Tema">
+        <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+    </button>
+
+    <div class="card p-4 p-md-5 shadow-sm border" style="max-width: 440px; width: 100%">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle mb-3" style="width: 56px; height: 56px;">
+                <i class="bi bi-mortarboard-fill fs-3"></i>
+            </div>
+            <h3 class="fw-bold mb-1">Login</h3>
+            <p class="text-muted mb-0">E-Learning SD Nusantara</p>
+        </div>
+
+        <form id="loginForm" onsubmit="return false;">
+            <div class="mb-3">
+                <label class="form-label fw-bold" for="username">Username (NIS / NIP)</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" class="form-control" placeholder="Contoh: 123456" id="username" required />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold" for="password">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" class="form-control" placeholder="********" id="password" required />
+                </div>
+            </div>
+
+            <!-- Isi Akun Demo -->
+            <div class="d-flex justify-content-between align-items-center mb-4 small">
+                <span class="text-muted">Isi otomatis :</span>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn-subtle theme-primary btn-sm" onclick="isiAkunDemo('user')">Siswa</button>
+                    <button type="button" class="btn-subtle theme-secondary btn-sm" onclick="isiAkunDemo('admin')">Guru</button>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column gap-2">
+                <button type="button" class="btn-solid theme-primary w-100" onclick="handleLogin('user')">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Masuk sebagai Siswa
+                </button>
+                <button type="button" class="btn-solid theme-secondary w-100" onclick="handleLogin('admin')">
+                    <i class="bi bi-person-workspace me-1"></i> Masuk sebagai Guru
+                </button>
+            </div>
+        </form>
+    </div>
+
+<!-- js boostrap v6 -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
